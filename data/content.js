@@ -160,12 +160,18 @@ window.NAGAMES = {
         "Then there is the rest of the map: boss raids against the Rogue Juggernaut, a capture " +
         "zone worth +20% income if you can hold it, supply drops guarded by drones, and " +
         "vehicles from a Patrol Jeep up to a Scout Helicopter off your own rooftop helipad. " +
-        "Rebirth resets you for permanent multipliers and new unlocks. PvP is opt-in.\n\n" +
+        "Rebirth resets you for permanent multipliers and new unlocks.\n\n" +
 
         "You are not on your own either. Hire a squad of up to six soldiers, raid other " +
         "players for the war chest in their outpost, and dig in behind sandbags and a gate " +
-        "gun when they come for yours. Send a convoy out and it keeps earning while you " +
-        "are logged off.",
+        "gun when they come for yours. Friends can muck in on your base and get paid for it. " +
+        "Send a convoy out and it keeps earning while you are logged off.\n\n" +
+
+        "Go deep enough and the Basement and Sub-Level 2 open up, with six heavy weapons " +
+        "waiting at the bottom. Past Rebirth 27 there is High Command: eight ranks, from " +
+        "Major to General of the Army, and perks to spend your Command Points on. PvP is on " +
+        "by default, but new players are shielded while they find their feet, and damage " +
+        "scales with the rebirth gap so nobody gets flattened.",
 
       // Optional. Shown as a list on the game page. Delete the array to hide it.
       features: [
@@ -179,15 +185,36 @@ window.NAGAMES = {
         "Capture zone for +20% income, if you can hold it",
         "Supply drops guarded by drones",
         "Patrol Jeep, Armored Humvee and Scout Helicopter",
+        "Six heavy weapons down in the Basement and Sub-Level 2",
+        "High Command from Rebirth 27: 8 ranks and 5 perks",
+        "Friends can work your base, and get paid for it",
         "Rebirth for permanent multipliers",
         "Daily rewards and the Requisition Wheel",
-        "Opt-in PvP",
+        "PvP on by default, with protection for new players",
+        "Private servers",
       ],
 
       // Live values from Roblox replace these automatically once the refresh
       // workflow runs. They are only the fallback.
       visits: "406",
       players: "",
+
+      /* Optional. A time-limited event banner on the homepage.
+
+         It manages itself against the dates below: counts down before
+         `starts`, shows the time left while running, and DISAPPEARS
+         COMPLETELY once `ends` has passed. So a finished event can never
+         sit there looking current - just leave it, or replace it with the
+         next one. Delete the whole block to hide it now.                   */
+      event: {
+        name: "Winter Ops",
+        blurb:
+          "Earn Snowflakes just by playing and work through a free 20-tier " +
+          "reward track, with the AURORA exotic at the top. Plus a limited " +
+          "event shop, presents and snowmen around a wintry map.",
+        starts: "2026-12-01",
+        ends: "2027-01-04",      // inclusive - the banner clears after this day
+      },
 
       // Where players type them in. Shown on the codes page and this game's page.
       redeem: "Menu > Rewards > Codes",
@@ -196,12 +223,16 @@ window.NAGAMES = {
       // list at the bottom instead of being deleted, because players search
       // for expired codes too.
       codes: [
-        // --- working as of v0.9 ---
-        { code: "SQUADUP",  reward: "30 minutes of income, plus 2x Line Speed for 30 minutes", expired: false },
-        { code: "WARCHEST", reward: "100 Gold, 2 wheel spins and the Desert finish", expired: false },
-        { code: "COURIER",  reward: "30 minutes of cash, plus 2x Cash for 30 minutes", expired: false },
-        { code: "GUNSMITH", reward: "15 Blueprints, 50 Gold and the Crimson finish (Gold instead if you already own Crimson)", expired: false },
-        { code: "OVERHAUL", reward: "100 Gold, 2 wheel spins and 2x Line Speed for 15 minutes", expired: false },
+        // --- working as of v1.0 ---
+        { code: "SUBLEVEL",    reward: "30 minutes of income, plus 2x Cash for 30 minutes", expired: false },
+        { code: "HIGHCOMMAND", reward: "100 Gold, 2 wheel spins and the Arctic finish", expired: false },
+        { code: "OVERHAUL",    reward: "100 Gold, 2 wheel spins and 2x Line Speed for 15 minutes", expired: false },
+        { code: "SQUADUP",     reward: "30 minutes of income, plus 2x Line Speed for 30 minutes", expired: false },
+        { code: "WARCHEST",    reward: "100 Gold, 2 wheel spins and the Desert finish", expired: false },
+
+        // --- retired at v1.0 ---
+        { code: "COURIER",  reward: "30 minutes of cash, plus 2x Cash for 30 minutes", expired: true },
+        { code: "GUNSMITH", reward: "15 Blueprints, 50 Gold and the Crimson finish (Gold instead if you already own Crimson)", expired: true },
 
         // --- expired at v0.9 ---
         { code: "LIFTOFF",  reward: "30 minutes of income, plus 2x Cash for 30 minutes", expired: true },
@@ -226,6 +257,89 @@ window.NAGAMES = {
          sections  [{ heading, notes }] for big ones. Use one or the other.
                                                                               */
       updates: [
+        {
+          date: "",                      // TODO: when did v1.0 ship?
+          version: "v1.0",
+          title: "Winter Ops & High Command",
+          summary: "A rebuilt base, six heavy guns underground, an endgame rank system, and a winter event.",
+          sections: [
+            {
+              heading: "A brand-new base",
+              notes: [
+                "Your base is now a full arms campus: new buildings start as ruins and get rebuilt when you buy them",
+                "Reserve Vault strongroom, a Motor Pool gate that opens for your vehicle, and a proper Gunsmith Workshop",
+                "10 themed prop packs to decorate each area of your base",
+              ],
+            },
+            {
+              heading: "The Basement and Sub-Level 2: six new guns",
+              notes: [
+                "Basement: Auto Shotgun at Rebirth 12, Grenade Launcher at Rebirth 15, Rocket Launcher at Rebirth 18",
+                "Sub-Level 2: Flamethrower, Guided Missile and Laser Minigun",
+                "Stairs and a freight lift, the Hall of Arms, a test range, and new firing sounds for the heavy guns",
+              ],
+            },
+            {
+              heading: "High Command, from Rebirth 27",
+              notes: [
+                "8 ranks from Major up to General of the Army, shown on your nameplate",
+                "Earn Command Points every rebirth and spend them on 5 perks: War Economy, Overtime, Deep Vault, Field Command and Bounty Hunter",
+                "Exclusive Command Brass and Five Star finishes",
+              ],
+            },
+            {
+              heading: "Winter Ops, 1 December to 4 January",
+              notes: [
+                "Earn Snowflakes just by playing - minigames, raids, rebirths and dailies all add up",
+                "A free 20-tier reward track with the Snowdrift and Frostbite finishes, and the AURORA exotic at the top",
+                "A limited event shop: Candy Stripe and Evergreen finishes, plus the Winter Yard for your base",
+                "Grab presents and knock down snowmen around the map",
+                "The whole map turns wintry, with falling snow",
+                "Thanksgiving colours and falling leaves stay until 30 November",
+              ],
+            },
+            {
+              heading: "PvP and raids",
+              notes: [
+                "PvP is now on by default, and new players are protected while they learn",
+                "Fair fights: damage scales with the rebirth gap, and no single hit does more than 60",
+                "Revenge raids pay +50%, with raid history, head-to-head records and a weekly WARLORD board",
+                "Explosive barrels, parked vehicles and fuel tanks",
+                "Rival health bars, a Guard Tower outside the wall, and troops that dodge boss attacks",
+              ],
+            },
+            {
+              heading: "Friends and social",
+              notes: [
+                "Friends can help on your base: clear jams, run QC, rush orders and escort exports - and they get paid for it",
+                "A floating sign over every base with the owner's avatar, rank and a FRIEND tag",
+                "Roblox Premium gives +10% cash",
+                "Private servers are now available",
+                "The AFK server hop keeps friends together",
+              ],
+            },
+            {
+              heading: "Rewards",
+              notes: [
+                "Your first rebirth is free, the first run is a third cheaper, and you get the Pioneer finish",
+                "A Cash Drop box near your first line",
+                "10 new badges, including Drone Hunter, King of the Hill, Juggernaut Down, Top Gun and Crate Breaker",
+                "Optional pings when your daily reward is ready",
+              ],
+            },
+            {
+              heading: "Phones and fixes",
+              notes: [
+                "Cleaner phone HUD: nothing pops up over the middle of the screen, and every announcement can be closed",
+                "Smoother performance, and no more stutter when players join or rebirth",
+                "Drones no longer get stuck inside bases",
+                "Pads you cannot afford play a soft denied sound",
+                "Lots of flicker and placement fixes",
+              ],
+            },
+          ],
+        },
+
         {
           date: "",                      // TODO: when did v0.9 ship?
           version: "v0.9",

@@ -468,6 +468,45 @@ details.expired-wrap[open] summary::before { content: "\25BE  "; }
 .filter-bar button:hover { color: var(--text); border-color: var(--border-str); }
 .filter-bar button.is-active { background: var(--gold); border-color: var(--gold); color: #0A0A0B; }
 
+/* --------------------------------------------- time-limited events -- */
+
+.event-band { display: grid; gap: 18px; }
+
+.event {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-str);
+  border-radius: var(--radius);
+  padding: clamp(24px, 4vw, 36px);
+}
+/* faint gold wash so it reads as louder than a normal card */
+.event::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 15% 0%, rgba(212, 162, 76, 0.13), transparent 62%);
+  pointer-events: none;
+}
+.event > * { position: relative; }
+
+.event__top {
+  display: flex; align-items: center; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+.event__status {
+  font-family: var(--font-mono); font-size: 0.7rem;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  background: var(--gold); color: #0A0A0B;
+  border-radius: 999px; padding: 4px 11px; font-weight: 600;
+}
+.event__status--soon { background: transparent; color: var(--gold); border: 1px solid var(--border-str); }
+.event__range {
+  font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.event h3 { margin: 0 0 10px; }
+.event p { color: var(--muted); font-size: 0.97rem; margin: 0 0 20px; max-width: 62ch; }
+
 /* ------------------------------------------------- what we do cards -- */
 
 .service-grid {

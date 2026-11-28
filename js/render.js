@@ -358,6 +358,66 @@
         .join("");
     },
 
+    /**
+     * Time-limited event banner.
+     *
+     * Reads `event` from any game and works out its own state from the
+     * dates, so a finished event removes itself rather than sitting on the
+     * homepage claiming to be current. Dates are parsed as local midnight,
+     * and `ends` counts as the whole of that day.
+     */
+    event(host) {
+      // take the whole section with it, or an empty padded gap is left behind
+      const drop = () => {
+        const section = host.closest("section");
+        (section || host).remove();
+      };
+
+      const games = (d.games || []).filter((g) => g.event && g.event.starts && g.event.ends);
+      if (!games.length) return drop();
+
+      const parse = (s) => {
+        const [y, m, day] = String(s).split("-").map(Number);
+        return new Date(y, (m || 1) - 1, day || 1);
+      };
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const DAY = 86400000;
+
+      const live = [];
+      for (const game of games) {
+        const starts = parse(game.event.starts);
+        const ends = parse(game.event.ends);
+        if (today > ends) continue;                       // over - show nothing
+
+        const upcoming = today < starts;
+        const days = Math.round(((upcoming ? starts : ends) - today) / DAY);
+        const when = upcoming
+          ? days === 0 ? "Starts today" : `Starts in ${days} day${days === 1 ? "" : "s"}`
+          : days === 0 ? "Last day" : `${days} day${days === 1 ? "" : "s"} left`;
+
+        live.push({ game, upcoming, when, starts, ends });
+      }
+
+      if (!live.length) return drop();
+
+      host.className = "event-band";
+      host.innerHTML = live
+        .map(({ game, upcoming, when, starts, ends }) => {
+          const range = `${NG.fmtDate(starts)} - ${NG.fmtDate(ends)}`;
+          return `<article class="event">
+            <div class="event__top">
+              <span class="event__status${upcoming ? " event__status--soon" : ""}">${NG.esc(when)}</span>
+              <span class="event__range">${NG.esc(range)}</span>
+            </div>
+            <h3>${NG.text(game.event.name)}</h3>
+            <p>${NG.text(game.event.blurb)}</p>
+            <a class="btn btn--primary btn--sm" href="${NG.gameUrl(game)}">${NG.text(game.name)}</a>
+          </article>`;
+        })
+        .join("");
+    },
+
     /* "What we do" cards - the studio is not Roblox-only */
     services(host) {
       const services = d.services || [];
