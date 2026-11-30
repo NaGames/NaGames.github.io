@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T14:17:49.875Z",
+  "generatedAt": "2026-11-30T16:57:56.120Z",
   "games": {
     "blacksteel-arms-tycoon": {
       "universeId": 6292430419,
@@ -10,14 +10,14 @@
       "favorites": 8,
       "maxPlayers": 8,
       "thumbnail": "https://tr.rbxcdn.com/180DAY-88f66dac8b7e2df777e0b2bb5da5ad52/768/432/Image/Png/noFilter",
-      "fetchedAt": "2026-11-29T14:17:49.875Z"
+      "fetchedAt": "2026-11-30T16:57:56.120Z"
     }
   },
   "group": {
     "id": "34650790",
     "name": "NaGames",
     "memberCount": 6,
-    "fetchedAt": "2026-11-29T14:17:49.388Z"
+    "fetchedAt": "2026-11-30T16:57:55.585Z"
   },
   "team": {
     "60849547": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-EFF1BD6C764377FF9C4DA767A4EC446F-Png/150/150/AvatarHeadshot/Png/noFilter",
