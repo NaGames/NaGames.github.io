@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-06T14:27:12.311Z",
+  "generatedAt": "2026-12-07T17:03:47.345Z",
   "games": {
     "blacksteel-arms-tycoon": {
       "universeId": 6292430419,
       "placeId": "18571684934",
       "name": "Blacksteel Arms Tycoon [UPDATE V1.0!!]",
-      "playing": 1,
-      "visits": 1250,
-      "favorites": 20,
+      "playing": 0,
+      "visits": 1475,
+      "favorites": 23,
       "maxPlayers": 8,
       "thumbnail": "https://tr.rbxcdn.com/180DAY-f0cce24a5677b5875c0b810e3c105b3c/768/432/Image/Png/noFilter",
-      "fetchedAt": "2026-12-06T14:27:12.310Z"
+      "fetchedAt": "2026-12-07T17:03:47.345Z"
     }
   },
   "group": {
     "id": "34650790",
     "name": "NaGames",
     "memberCount": 8,
-    "fetchedAt": "2026-12-06T14:27:11.999Z"
+    "fetchedAt": "2026-12-07T17:03:47.036Z"
   },
   "team": {
     "60849547": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-EFF1BD6C764377FF9C4DA767A4EC446F-Png/150/150/AvatarHeadshot/Png/noFilter",
     "196456518": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-6BA5D9A88BAC17CA493CA983849919F2-Png/150/150/AvatarHeadshot/Png/noFilter"
   },
   "totals": {
-    "visits": 1250,
+    "visits": 1475,
     "games": 1
   }
 }
